@@ -11,6 +11,8 @@ import { registerPerformanceRoutes } from "./ai/performance-routes";
 import { registerKnowledgeRoutes } from "./ai/knowledge-routes";
 import brainRoutes from "./ai/brain-routes";
 import nonprofitStudioRoutes from "./routes/nonprofit-studio";
+import agentRoutes from "./agents/routes";
+import { startAutopilot } from "./agents/engine";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,9 +53,15 @@ app.use("/api/brain", brainRoutes);
 // Nonprofit Design Studio
 app.use("/api/nonprofit-studio", nonprofitStudioRoutes);
 
+// المكتب الافتراضي — الفريق الرقمي
+app.use("/api/agents", agentRoutes);
+
 // -------- Start server --------
 async function start() {
   const httpServer = createServer(app);
+
+  // الدوام التلقائي للفريق الرقمي
+  startAutopilot();
 
   if (!isProduction) {
     // Development: use Vite middleware for HMR and client serving

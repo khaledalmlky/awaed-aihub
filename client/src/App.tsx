@@ -20,6 +20,7 @@ import SmartAnalyzer from "@/pages/smart-analyzer";
 import CampaignPlanner from "@/pages/campaign-planner";
 import PerformanceAnalyzer from "@/pages/performance-analyzer";
 import NonprofitStudio from "@/pages/nonprofit-studio";
+import VirtualOffice from "@/pages/virtual-office";
 import AdminUsers from "@/pages/admin/users";
 import ProtectedAdminRoute from "@/lib/protected-admin-route";
 
@@ -48,6 +49,7 @@ function Router() {
       <Route path="/campaign-planner" component={CampaignPlanner} />
       <Route path="/performance-analyzer" component={PerformanceAnalyzer} />
       <Route path="/nonprofit-studio" component={NonprofitStudio} />
+      <Route path="/virtual-office" component={VirtualOffice} />
       <Route path="/admin/users">
         {() => (
           <ProtectedAdminRoute>
