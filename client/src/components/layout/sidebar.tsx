@@ -11,6 +11,7 @@ import {
   LogOut,
   Home,
   Users,
+  Building2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -20,6 +21,7 @@ import AwaedLogo from '@/components/awaed-logo';
 
 const navigation = [
   { name: 'لوحة التحكم', href: '/', icon: LayoutDashboard, toolId: null },
+  { name: 'المكتب الافتراضي', href: '/virtual-office', icon: Building2, toolId: null },
   { name: 'محلل الأعمال', href: '/business-analyzer', icon: Globe, isMain: true, toolId: 'business_analyzer' },
   { name: 'محلل القنوات', href: '/smart-analyzer', icon: BarChart3, toolId: 'smart_analyzer' },
   { name: 'مُلهم الحملات', href: '/campaign-brain', icon: Lightbulb, toolId: 'campaign_brain' },

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, serial, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, serial, timestamp, boolean, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -241,3 +241,50 @@ export const nonprofitDesigns = pgTable("nonprofit_designs", {
 
 export type NonprofitDesign = typeof nonprofitDesigns.$inferSelect;
 export type InsertNonprofitDesign = typeof nonprofitDesigns.$inferInsert;
+
+
+// ============================================
+// المكتب الافتراضي — الفريق الرقمي (AI Agents)
+// ============================================
+
+// كل مهمة يشتغل عليها موظف رقمي. المهام اللي من نفس الطلب تشترك في jobId
+export const agentTasks = pgTable("agent_tasks", {
+  id: serial("id").primaryKey(),
+  jobId: text("job_id").notNull(),
+  idx: integer("idx").notNull().default(0),
+  jobTitle: text("job_title").notNull(),
+  title: text("title").notNull(),
+  emp: text("emp").notNull(),
+  clientName: text("client_name").notNull().default(""),
+  request: text("request").notNull(),
+  // queued | working | review | approved | rejected | error
+  status: text("status").notNull().default("queued"),
+  output: text("output").notNull().default(""),
+  feedback: text("feedback").notNull().default(""),
+  rev: integer("rev").notNull().default(0),
+  source: text("source").notNull().default("manual"), // manual | autopilot
+  createdBy: text("created_by"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type AgentTask = typeof agentTasks.$inferSelect;
+
+// محادثات المدير مع كل موظف
+export const agentMessages = pgTable("agent_messages", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull(),
+  emp: text("emp").notNull(),
+  role: text("role").notNull(), // user | assistant
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type AgentMessage = typeof agentMessages.$inferSelect;
+
+// إعدادات وحالة الفريق (اجتماع الصباح، الدوام التلقائي…)
+export const agentKv = pgTable("agent_kv", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

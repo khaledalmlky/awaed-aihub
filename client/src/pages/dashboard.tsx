@@ -15,6 +15,7 @@ import {
   Globe,
   Loader2,
   Palette,
+  Building2,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import AppLayout from '@/components/layout/app-layout';
@@ -84,6 +85,14 @@ const tools = [
     href: '/nonprofit-studio',
     color: 'from-purple-500 to-pink-500',
     badge: 'جديد ✨',
+  },  {
+    title: 'Virtual Office',
+    titleAr: 'المكتب الافتراضي',
+    description: 'فريقك الرقمي: ثمانية موظفين يشتغلون على لوحة القيادة وقاعدة المعرفة',
+    icon: Building2,
+    href: '/virtual-office',
+    color: 'from-amber-400 to-indigo-700',
+    badge: 'جديد',
   },
 ];
 
